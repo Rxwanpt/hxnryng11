@@ -1,0 +1,764 @@
+/* ============================================================
+   MOCHI STUDY 7 — Modern Pastel Bento Aesthetic (Light & Dark)
+   ============================================================ */
+
+:root {
+  /* High-Legibility Clean Vietnamese Typography */
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Light Mode: Airy Korean Pastel Studio */
+  --bg-page: #F7F7FB;
+  --bg-mesh-1: rgba(244, 114, 182, 0.14);
+  --bg-mesh-2: rgba(139, 92, 246, 0.12);
+  --bg-mesh-3: rgba(56, 189, 248, 0.10);
+  --bg-surface: #FFFFFF;
+  --bg-surface-soft: #F8F8FC;
+  --bg-surface-muted: #F1F1F8;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-sidebar: rgba(255, 255, 255, 0.88);
+
+  /* Crisp Modern Hairline Borders & Layered Shadows */
+  --border-soft: rgba(15, 23, 42, 0.075);
+  --border-strong: rgba(15, 23, 42, 0.13);
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 6px rgba(15, 23, 42, 0.03);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04), 0 10px 26px rgba(15, 23, 42, 0.045);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07), 0 20px 44px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 12px 30px rgba(124, 58, 237, 0.10), 0 4px 12px rgba(236, 72, 153, 0.08);
+
+  /* High-Contrast Readable Typography */
+  --text-main: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+
+  /* Fresh Gen-Z Pastel & Vivid Accents */
+  --rose: #F43F7E;
+  --rose-soft: #FFF0F5;
+  --rose-border: rgba(244, 63, 126, 0.22);
+  --lavender: #7C5CFC;
+  --lavender-soft: #F3F0FF;
+  --lavender-border: rgba(124, 92, 252, 0.24);
+  --mint: #10B981;
+  --mint-soft: #ECFDF5;
+  --mint-border: rgba(16, 185, 129, 0.24);
+  --sky: #3B82F6;
+  --sky-soft: #EFF6FF;
+  --sky-border: rgba(59, 130, 246, 0.22);
+  --peach: #F97316;
+  --peach-soft: #FFF7ED;
+  --peach-border: rgba(249, 115, 22, 0.24);
+  --lemon: #EAB308;
+  --lemon-soft: #FEFCE8;
+  --lemon-border: rgba(234, 179, 8, 0.28);
+
+  /* Brand Semantic */
+  --primary: #7C5CFC;
+  --primary-2: #F43F7E;
+  --primary-grad: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+  --primary-soft: rgba(124, 92, 252, 0.10);
+  --secondary: #F43F7E;
+  --success: #10B981;
+  --success-soft: #ECFDF5;
+  --warning: #F59E0B;
+  --warning-soft: #FFFBEB;
+  --danger: #EF4444;
+  --danger-soft: #FEF2F2;
+
+  /* Subject Tokens + Modern Squircle Gradients */
+  --subj-math: #3B82F6;
+  --subj-math-bg: #EFF6FF;
+  --subj-math-grad: linear-gradient(135deg, #60A5FA 0%, #3B82F6 100%);
+
+  --subj-english: #F43F7E;
+  --subj-english-bg: #FFF0F5;
+  --subj-english-grad: linear-gradient(135deg, #FB7185 0%, #EC4899 100%);
+
+  --subj-science: #10B981;
+  --subj-science-bg: #ECFDF5;
+  --subj-science-grad: linear-gradient(135deg, #34D399 0%, #059669 100%);
+
+  --subj-literature: #F97316;
+  --subj-literature-bg: #FFF7ED;
+  --subj-literature-grad: linear-gradient(135deg, #FDBA74 0%, #F97316 100%);
+
+  --subj-histgeo: #7C5CFC;
+  --subj-histgeo-bg: #F3F0FF;
+  --subj-histgeo-grad: linear-gradient(135deg, #A78BFA 0%, #7C3AED 100%);
+
+  /* Subtle Text Underline Accents */
+  --hl-pink: linear-gradient(180deg, transparent 68%, rgba(244, 63, 126, 0.22) 68%);
+  --hl-mint: linear-gradient(180deg, transparent 68%, rgba(16, 185, 129, 0.22) 68%);
+  --hl-lemon: linear-gradient(180deg, transparent 68%, rgba(245, 158, 11, 0.24) 68%);
+  --hl-lavender: linear-gradient(180deg, transparent 68%, rgba(124, 92, 252, 0.22) 68%);
+
+  /* Geometry */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+  --sidebar-w: 252px;
+  --topbar-h: 64px;
+  --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   Sleek Midnight Obsidian Dark Mode
+   ============================================================ */
+[data-theme="dark"] {
+  --bg-page: #0D0F17;
+  --bg-mesh-1: rgba(139, 92, 246, 0.16);
+  --bg-mesh-2: rgba(236, 72, 153, 0.12);
+  --bg-mesh-3: rgba(16, 185, 129, 0.08);
+  --bg-surface: #151824;
+  --bg-surface-soft: #1B1F2E;
+  --bg-surface-muted: #23283B;
+  --bg-glass: rgba(21, 24, 36, 0.80);
+  --bg-sidebar: rgba(17, 20, 30, 0.92);
+
+  --border-soft: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 14px 34px rgba(139, 92, 246, 0.20);
+
+  --text-main: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-inverse: #0D0F17;
+
+  --rose: #FB7185;
+  --rose-soft: rgba(251, 113, 133, 0.14);
+  --rose-border: rgba(251, 113, 133, 0.30);
+  --lavender: #A78BFA;
+  --lavender-soft: rgba(167, 139, 250, 0.14);
+  --lavender-border: rgba(167, 139, 250, 0.32);
+  --mint: #34D399;
+  --mint-soft: rgba(52, 211, 153, 0.13);
+  --mint-border: rgba(52, 211, 153, 0.30);
+  --sky: #60A5FA;
+  --sky-soft: rgba(96, 165, 250, 0.14);
+  --sky-border: rgba(96, 165, 250, 0.30);
+  --peach: #FB923C;
+  --peach-soft: rgba(251, 146, 60, 0.14);
+  --peach-border: rgba(251, 146, 60, 0.30);
+  --lemon: #FACC15;
+  --lemon-soft: rgba(250, 204, 21, 0.13);
+  --lemon-border: rgba(250, 204, 21, 0.30);
+
+  --primary: #A78BFA;
+  --primary-2: #FB7185;
+  --primary-soft: rgba(167, 139, 250, 0.16);
+  --secondary: #FB7185;
+  --success: #34D399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --warning: #FBBF24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+
+  --subj-math: #60A5FA;
+  --subj-math-bg: rgba(96, 165, 250, 0.14);
+  --subj-english: #FB7185;
+  --subj-english-bg: rgba(251, 113, 133, 0.14);
+  --subj-science: #34D399;
+  --subj-science-bg: rgba(52, 211, 153, 0.14);
+  --subj-literature: #FB923C;
+  --subj-literature-bg: rgba(251, 146, 60, 0.14);
+  --subj-histgeo: #A78BFA;
+  --subj-histgeo-bg: rgba(167, 139, 250, 0.14);
+}
+
+/* ============================================================
+   Base & Soft Aurora Mesh Canvas
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(ellipse 60% 42% at 12% 0%, var(--bg-mesh-1), transparent 60%),
+    radial-gradient(ellipse 52% 40% at 92% 4%, var(--bg-mesh-2), transparent 60%),
+    radial-gradient(ellipse 46% 38% at 70% 98%, var(--bg-mesh-3), transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 0.7rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--bg-surface-muted);
+  color: var(--primary);
+}
+
+/* Crisp SVG Icon Alignment */
+.svg-ic {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hl-pink { background: var(--hl-pink); padding: 0 4px; border-radius: 4px; }
+.hl-mint { background: var(--hl-mint); padding: 0 4px; border-radius: 4px; }
+.hl-lemon { background: var(--hl-lemon); padding: 0 4px; border-radius: 4px; }
+.hl-lavender { background: var(--hl-lavender); padding: 0 4px; border-radius: 4px; }
+
+/* Brand Mark & Vector Avatars */
+.brand-mark {
+  border-radius: 13px;
+  background: var(--primary-grad);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(124, 92, 252, 0.28);
+  flex-shrink: 0;
+}
+
+.avatar-badge {
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+.animate-in {
+  animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ============================================================
+   Custom Wallpaper Layer & Translucent Glass Adaptation
+   ============================================================ */
+#wallpaper-layer {
+  position: fixed;
+  inset: -16px;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(var(--wp-blur, 4px));
+  transform: scale(1.04);
+  opacity: 0;
+  transition: opacity 0.3s ease, filter 0.2s ease;
+  pointer-events: none;
+}
+
+#wallpaper-veil {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 255, 255, var(--wp-dim, 0.22));
+  opacity: 0;
+  transition: opacity 0.3s ease, background-color 0.2s ease;
+  pointer-events: none;
+}
+
+[data-theme="dark"] #wallpaper-veil {
+  background: rgba(13, 15, 23, var(--wp-dim, 0.45));
+}
+
+body.has-wallpaper #wallpaper-layer,
+body.has-wallpaper #wallpaper-veil {
+  opacity: 1;
+}
+
+body.has-wallpaper {
+  background-image: none;
+}
+
+body.has-wallpaper .card,
+body.has-wallpaper .stat-tile,
+body.has-wallpaper .subject-card,
+body.has-wallpaper .notebook-sheet,
+body.has-wallpaper .exam-paper,
+body.has-wallpaper .omr-sidebar,
+body.has-wallpaper .lesson-nav-item {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+[data-theme="dark"] body.has-wallpaper .card,
+[data-theme="dark"] body.has-wallpaper .stat-tile,
+[data-theme="dark"] body.has-wallpaper .subject-card,
+[data-theme="dark"] body.has-wallpaper .notebook-sheet,
+[data-theme="dark"] body.has-wallpaper .exam-paper,
+[data-theme="dark"] body.has-wallpaper .omr-sidebar,
+[data-theme="dark"] body.has-wallpaper .lesson-nav-item {
+  background: rgba(21, 24, 36, 0.84);
+}
+
+body.has-wallpaper .sidebar {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+[data-theme="dark"] body.has-wallpaper .sidebar {
+  background: rgba(17, 20, 30, 0.82);
+}
+
+/* Theme Swatches, Background Tints & Avatar Preset Row */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+@media (max-width: 520px) {
+  .swatch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.swatch-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-surface-soft);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  transition: all var(--transition);
+  text-align: left;
+  min-width: 0;
+}
+
+.swatch-btn span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.swatch-btn:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.swatch-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.swatch-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5);
+}
+
+.bg-tint-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+@media (max-width: 520px) {
+  .bg-tint-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bg-tint-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-surface-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  transition: all var(--transition);
+}
+
+.bg-tint-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.bg-tint-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.bg-tint-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+}
+
+.avatar-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 340px;
+  margin-top: 2px;
+}
+
+.avatar-preset-btn {
+  padding: 2px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.avatar-preset-btn:hover {
+  transform: scale(1.1);
+}
+
+.avatar-preset-btn.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* Compact Data Sync & Backup Box inside Profile Modal */
+.sync-backup-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sync-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.sync-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mint);
+}
+
+.sync-status-badge.is-pending {
+  color: var(--warning);
+}
+
+.sync-status-badge.is-local {
+  color: var(--text-muted);
+}
+
+/* Clean Initials Monogram Avatar */
+.avatar-monogram {
+  background: var(--primary-grad);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+/* Centered Profile Hero Avatar (Apple / Instagram Style) */
+.profile-avatar-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0 20px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.profile-avatar-trigger {
+  position: relative;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--bg-surface);
+  box-shadow: 0 0 0 1px var(--border-strong), var(--shadow-sm);
+  transition: transform var(--transition);
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.profile-avatar-trigger:hover {
+  transform: scale(1.03);
+}
+
+.profile-avatar-overlay {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.44);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+
+.profile-avatar-trigger:hover .profile-avatar-overlay {
+  opacity: 1;
+}
+
+.profile-ava-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Dedicated Full-Focus Camera Viewfinder */
+.camera-studio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 6px 0;
+}
+
+.camera-stage {
+  width: 300px;
+  height: 300px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0B0E17;
+  position: relative;
+  box-shadow: var(--shadow-md);
+}
+
+.camera-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scaleX(-1);
+}
+
+.camera-guide-ring {
+  position: absolute;
+  inset: 24px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 999px rgba(11, 14, 23, 0.35);
+  pointer-events: none;
+}
+
+.camera-shutter-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  padding: 4px;
+  border: 3px solid var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease;
+}
+
+.camera-shutter-btn:hover {
+  transform: scale(1.06);
+}
+
+.camera-shutter-btn:active {
+  transform: scale(0.95);
+}
+
+.camera-shutter-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--primary-grad);
+}
+
+/* Dedicated Apple / Instagram Circular Crop Studio */
+.cropper-studio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.cropper-canvas-wrap {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: var(--shadow-md);
+  background: #0B0E17;
+}
+
+.cropper-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+.cropper-canvas-wrap canvas {
+  width: 300px;
+  height: 300px;
+  display: block;
+}
+
+.cropper-bar {
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cropper-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-surface-muted);
+  outline: none;
+}
+
+.cropper-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2.5px solid var(--bg-surface);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+}
+
+.cropper-footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.wallpaper-preview-box {
+  height: 112px;
+  border-radius: 14px;
+  border: 1px dashed var(--border-strong);
+  background-color: var(--bg-surface-soft);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  position: relative;
+}
+
+@media print {
+  #wallpaper-layer, #wallpaper-veil { display: none !important; }
+}

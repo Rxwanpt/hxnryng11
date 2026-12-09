@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Henry · Học Tập Lớp 7 (Kết Nối Tri Thức)</title>
+  <meta name="description" content="Henry — Web học tập lớp 7 bộ sách Kết nối tri thức với cuộc sống: Lý thuyết, Sổ tay công thức, Trắc nghiệm, Flashcard 3D, Pomodoro và Phòng thi chuẩn Bộ GD&ĐT.">
+  <!-- Clean High-Legibility Vietnamese Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Modern Pastel Bento Stylesheets -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <!-- Custom Photo Wallpaper Backdrop -->
+  <div id="wallpaper-layer" aria-hidden="true"></div>
+  <div id="wallpaper-veil" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Mobile Drawer Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="nav-section-label" style="padding-top:8px;">Học tập</div>
+      <nav class="nav-list" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-route="dashboard">
+          <span class="nav-icon" data-ic="home" data-ic-size="18"></span>
+          <span>Trang chủ</span>
+        </button>
+        <button class="nav-item" data-route="lessons">
+          <span class="nav-icon" data-ic="bookOpen" data-ic-size="18"></span>
+          <span>Lý thuyết & Sổ tay</span>
+        </button>
+        <button class="nav-item" data-route="outlines">
+          <span class="nav-icon" data-ic="brain" data-ic-size="18"></span>
+          <span>Đề cương học thuộc</span>
+        </button>
+        <button class="nav-item" data-route="practice">
+          <span class="nav-icon" data-ic="target" data-ic-size="18"></span>
+          <span>Luyện trắc nghiệm</span>
+        </button>
+        <button class="nav-item" data-route="flashcards">
+          <span class="nav-icon" data-ic="layers" data-ic-size="18"></span>
+          <span>Flashcard 3D</span>
+        </button>
+      </nav>
+
+      <div class="nav-section-label">Kiểm tra & Tập trung</div>
+      <nav class="nav-list" aria-label="Thi thử và góc tự học">
+        <button class="nav-item" data-route="exam">
+          <span class="nav-icon" data-ic="fileCheck" data-ic-size="18"></span>
+          <span>Phòng thi BGD</span>
+          <span class="nav-badge">25 đề</span>
+        </button>
+        <button class="nav-item" data-route="corner">
+          <span class="nav-icon" data-ic="timer" data-ic-size="18"></span>
+          <span>Góc tự học</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Mở menu" data-ic="menu" data-ic-size="18"></button>
+          <div class="topbar-page-title" id="topbar-title">Trang chủ</div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="stat-pill streak" id="topbar-pomo-pill" style="display:none; cursor:pointer;" title="Quay lại Pomodoro"></button>
+
+          <div class="topbar-stats-group hide-mobile">
+            <div class="topbar-stat streak" title="Chuỗi ngày học liên tiếp">
+              <span data-ic="flame" data-ic-size="14"></span>
+              <span id="top-streak" class="mono">1 ngày</span>
+            </div>
+            <span class="topbar-mini-sep" aria-hidden="true"></span>
+            <div class="topbar-stat xp" title="Tổng điểm kinh nghiệm">
+              <span data-ic="zap" data-ic-size="14"></span>
+              <span id="top-xp" class="mono">0 XP</span>
+            </div>
+          </div>
+
+          <div class="topbar-actions-group">
+            <button class="topbar-action-btn" id="btn-theme-studio" title="Tùy chỉnh màu sắc & Ảnh nền" data-ic="palette" data-ic-size="16"></button>
+            <button class="topbar-action-btn" id="btn-theme-toggle" title="Đổi chế độ Sáng / Tối"></button>
+          </div>
+
+          <button class="profile-chip" id="btn-profile-edit" title="Đổi ảnh đại diện & hồ sơ">
+            <span id="top-profile-avatar"></span>
+            <span id="top-profile-name">Em Gái Lớp 7</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content" id="page-content"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Menu nhanh di động">
+      <button class="mobile-nav-btn active" data-route="dashboard"><span data-ic="home" data-ic-size="18"></span><span>Trang chủ</span></button>
+      <button class="mobile-nav-btn" data-route="lessons"><span data-ic="bookOpen" data-ic-size="18"></span><span>Lý thuyết</span></button>
+      <button class="mobile-nav-btn" data-route="practice"><span data-ic="target" data-ic-size="18"></span><span>Luyện tập</span></button>
+      <button class="mobile-nav-btn" data-route="flashcards"><span data-ic="layers" data-ic-size="18"></span><span>Flashcard</span></button>
+      <button class="mobile-nav-btn" data-route="exam"><span data-ic="fileCheck" data-ic-size="18"></span><span>Thi BGD</span></button>
+      <button class="mobile-nav-btn" data-route="corner"><span data-ic="timer" data-ic-size="18"></span><span>Tự học</span></button>
+    </nav>
+  </div>
+
+  <!-- Confetti & Toast Overlays -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- Crisp Vector Icon System -->
+  <script src="js/icons.js"></script>
+
+  <!-- Curriculum Data (KNTT Lớp 7) -->
+  <script src="js/data/subjects-meta.js"></script>
+  <script src="js/data/lessons-math.js"></script>
+  <script src="js/data/lessons-english.js"></script>
+  <script src="js/data/lessons-science.js"></script>
+  <script src="js/data/lessons-literature.js"></script>
+  <script src="js/data/lessons-histgeo.js"></script>
+  <script src="js/data/extra-bank.js"></script>
+  <script src="js/data/flashcards-data.js"></script>
+
+  <!-- Core Store & UI Utilities -->
+  <script src="js/store.js"></script>
+  <script src="js/ui-helpers.js"></script>
+
+  <!-- Feature Modules -->
+  <script src="js/modules/dashboard.js"></script>
+  <script src="js/modules/lessons.js"></script>
+  <script src="js/modules/outlines.js"></script>
+  <script src="js/modules/practice.js"></script>
+  <script src="js/modules/flashcards.js"></script>
+  <script src="js/modules/exam-parser.js"></script>
+  <script src="js/modules/exam-room.js"></script>
+  <script src="js/modules/study-corner.js"></script>
+
+  <!-- App Bootstrap -->
+  <script src="js/app.js"></script>
+</body>
+</html>
