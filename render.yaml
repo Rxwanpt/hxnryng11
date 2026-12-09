@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: hxnryng11
+    name: henry-study-lop7
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt

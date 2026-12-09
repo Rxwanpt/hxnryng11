@@ -4,7 +4,7 @@ Web dùng chung kiến trúc **FastAPI + SQLite / Turso Cloud** giống web Nhâ
 
 - **Khi chạy trên máy Mac**: lưu trực tiếp vào SQLite `data/henry_study.db` (WAL + `synchronous=FULL`) và tự động tạo bản sao lưu trong `data/backups/`.
 - **Khi chạy trên Render + Turso**: lưu trực tiếp lên **Turso Cloud SQLite** (tắt máy tính hay Render ngủ vẫn còn nguyên dữ liệu 100%, mở trên điện thoại, iPad hay máy tính đều đồng bộ chung).
-- **Dự phòng ngoại tuyến**: vẫn lưu song song trong `IndexedDB` + `localStorage` và có sẵn nút **Tải sao lưu (.json)** / **Khôi phục (.json)** trong mục Hồ sơ.
+- **Dự phòng ngoại tuyến**: vẫn lưu song song trong `IndexedDB` + `localStorage` và có sẵn nút **Tải bản sao lưu** / **Khôi phục dữ liệu** trong mục Hồ sơ.
 
 *(Lưu ý: gói Render Free sẽ tạm ngủ sau 15 phút không có người mở; lần mở lại tiếp theo đợi khoảng 30–50 giây để web tỉnh dậy, dữ liệu vẫn còn nguyên 100%.)*
 
@@ -33,5 +33,5 @@ Dùng chung luôn tài khoản Render hiện có:
 ---
 
 ## Chuyển dữ liệu đang có trên máy Mac lên web public (nếu cần)
-1. Mở web đang chạy trên máy Mac → bấm vào tên ở góc phải trên (Hồ sơ cá nhân) → phần **Dữ liệu & Sao lưu** → bấm **Tải sao lưu (.json)**.
-2. Mở link web Render mới → bấm vào tên góc phải trên → bấm **Khôi phục (.json)** → chọn file vừa tải là toàn bộ bài học, đề cương, điểm số, theme và avatar sẽ được đẩy thẳng lên Turso Cloud.
+1. Mở web đang chạy trên máy Mac → bấm vào tên ở góc phải trên (Hồ sơ cá nhân) → bấm **Tải bản sao lưu**.
+2. Mở link web Render mới → bấm vào tên góc phải trên → bấm **Khôi phục dữ liệu** → chọn file vừa tải là toàn bộ bài học, đề cương, điểm số, theme và avatar sẽ được đẩy thẳng lên Turso Cloud.

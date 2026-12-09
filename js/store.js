@@ -515,7 +515,7 @@ window.Study7 = window.Study7 || {};
     try {
       parsed = JSON.parse(jsonText);
     } catch (e) {
-      throw new Error('File sao lưu không phải JSON hợp lệ.');
+      throw new Error('File sao lưu không hợp lệ.');
     }
     const rawData = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
     if (!rawData || typeof rawData !== 'object' || (!rawData.profile && rawData.xp === undefined && !rawData.studyOutlines)) {

@@ -660,7 +660,7 @@ BẢNG ĐÁP ÁN:
         </div>
         <div class="pill-row">
           <label class="btn btn-soft btn-sm" style="cursor:pointer;">
-            ${ic('upload', 14)} Nhập JSON
+            ${ic('upload', 14)} Nhập từ file
             <input type="file" id="input-ol-import" accept=".json" style="display:none;">
           </label>
           <button class="btn btn-primary btn-sm" id="btn-ol-new">${ic('plus', 14)} Thêm đề cương</button>
@@ -725,7 +725,7 @@ BẢNG ĐÁP ÁN:
           <div class="pill-row">
             <button class="btn btn-primary btn-sm" data-ol-study="${o.id}">${ic('play', 13)} Vào kiểm tra</button>
             ${isCustom ? `<button class="btn btn-soft btn-sm" data-ol-edit="${o.id}">${ic('edit', 13)} Sửa</button>` : ''}
-            <button class="btn btn-soft btn-sm" data-ol-export="${o.id}" title="Xuất JSON">${ic('download', 13)}</button>
+            <button class="btn btn-soft btn-sm" data-ol-export="${o.id}" title="Tải file đề cương">${ic('download', 13)}</button>
             ${isCustom ? `<button class="btn btn-danger-soft btn-sm" data-ol-del="${o.id}" title="Xóa">${ic('trash', 13)}</button>` : ''}
           </div>
         </div>
@@ -782,7 +782,7 @@ BẢNG ĐÁP ÁN:
         a.download = `de-cuong-${o.subject}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        window.Study7.UI.toast('Đã tải file JSON đề cương', 'success');
+        window.Study7.UI.toast('Đã tải file đề cương', 'success');
       });
     });
 
@@ -811,7 +811,7 @@ BẢNG ĐÁP ÁN:
             window.Study7.UI.toast(`Đã nhập đề cương "${parsed.title}"`, 'success');
             render(rootContainer);
           } catch (err) {
-            window.Study7.UI.toast('File JSON không đúng định dạng đề cương', 'warning');
+            window.Study7.UI.toast('File không đúng định dạng đề cương', 'warning');
           }
         };
         reader.readAsText(file);

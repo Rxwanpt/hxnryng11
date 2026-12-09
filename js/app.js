@@ -275,10 +275,10 @@ window.Study7.App = (function () {
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-soft btn-sm" id="btn-export-backup">
-              ${ic('download', 14)} Tải sao lưu (.json)
+              ${ic('download', 14)} Tải bản sao lưu
             </button>
             <label class="btn btn-soft btn-sm" style="cursor:pointer;">
-              ${ic('upload', 14)} Khôi phục (.json)
+              ${ic('upload', 14)} Khôi phục dữ liệu
               <input type="file" id="input-import-backup" accept="application/json,.json" style="display:none;">
             </label>
           </div>

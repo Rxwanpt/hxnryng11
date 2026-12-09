@@ -245,7 +245,7 @@ window.Study7.Modules.ExamRoom = (function () {
       <div class="card-header" style="margin-bottom:10px;">
         <h3 class="card-title">${ic('layers', 17)} Đề của em (${state.customExams.length})</h3>
         <label class="btn btn-soft btn-sm" style="cursor:pointer;">
-          ${ic('upload', 14)} Nhập file JSON
+          ${ic('upload', 14)} Nhập đề từ file
           <input type="file" id="input-import-json" accept=".json" style="display:none;">
         </label>
       </div>
@@ -346,7 +346,7 @@ window.Study7.Modules.ExamRoom = (function () {
             window.Study7.UI.toast(`Đã nhập thành công đề "${parsed.title}"`, 'success');
             render(rootContainer);
           } catch (err) {
-            window.Study7.UI.toast('File JSON không đúng định dạng đề thi', 'warning');
+            window.Study7.UI.toast('File không đúng định dạng đề thi', 'warning');
           }
         };
         reader.readAsText(file);
@@ -381,7 +381,7 @@ window.Study7.Modules.ExamRoom = (function () {
         a.download = `de-thi-${ex.subject}-${ex.code || 'lop7'}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        window.Study7.UI.toast('Đã tải xuống file JSON đề thi để chia sẻ', 'success');
+        window.Study7.UI.toast('Đã tải xuống file đề thi để chia sẻ', 'success');
       });
     });
 
@@ -416,7 +416,7 @@ window.Study7.Modules.ExamRoom = (function () {
 
         <div class="pill-row">
           <button class="btn btn-primary btn-sm" data-take-exam="${ex.id}">${ic('play', 13)} Làm bài</button>
-          <button class="btn btn-soft btn-sm" data-export-exam="${ex.id}" title="Tải file JSON để chia sẻ">${ic('download', 13)} Xuất JSON</button>
+          <button class="btn btn-soft btn-sm" data-export-exam="${ex.id}" title="Tải file đề thi để chia sẻ">${ic('download', 13)} Tải đề</button>
           ${isCustom ? `<button class="btn btn-danger-soft btn-sm" data-delete-exam="${ex.id}" title="Xóa đề">${ic('trash', 13)}</button>` : ''}
         </div>
       </div>
